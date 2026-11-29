@@ -42,16 +42,25 @@ jobs:
             echo "path=/${REPO}/" >> "$GITHUB_OUTPUT"
           fi
 
-      # Демо-режим (mock) работает без сервера. build:pages добавляет dist/404.html
-      # (копия index.html), чтобы обновление страницы на вложенных адресах не давало 404.
+      # Демо-режим (mock) работает без сервера.
       - name: Собрать
-        run: npm run build:pages
+        run: npm run build
         env:
           VITE_BASE: ${{ steps.base.outputs.path }}
           VITE_API_MODE: mock
 
-      - name: Проверить результат сборки
-        run: test -f dist/index.html && test -f dist/404.html
+      # GitHub Pages не знает про клиентские маршруты: копия index.html как 404.html
+      # заставляет сайт открываться и при обновлении страницы на вложенных адресах.
+      - name: Добавить 404.html
+        run: cp dist/index.html dist/404.html
+
+      # Защита от белой страницы: сборка обязана ссылаться на файлы под базовым путём.
+      - name: Проверить базовый путь
+        run: |
+          BASE="${{ steps.base.outputs.path }}"
+          echo "Базовый путь: $BASE"
+          grep -q "src=\"${BASE}assets/" dist/index.html || { echo "::error::dist/index.html не использует базовый путь ${BASE}. Обновите vite.config.ts (base: process.env.VITE_BASE)"; exit 1; }
+          ! grep -q "/src/main.tsx" dist/index.html
 
       - uses: actions/configure-pages@v5
 
