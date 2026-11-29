@@ -40,4 +40,7 @@ export const routes = [
   },
 ];
 
-export const createAppRouter = () => createBrowserRouter(routes);
+/** Базовый путь деплоя (GitHub Pages: /имя-репозитория/); без завершающего слэша, как требует роутер. */
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
+export const createAppRouter = () => createBrowserRouter(routes, { basename });

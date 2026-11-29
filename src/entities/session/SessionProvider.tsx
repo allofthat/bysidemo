@@ -80,7 +80,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
               void gateway.auth.logout().then(() => {
                 resetContext();
                 client.clear();
-                window.location.assign('/login');
+                window.location.assign(`${import.meta.env.BASE_URL}login`);
               });
             },
           }}
