@@ -1,0 +1,4 @@
+.lock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3); border: 1px dashed var(--c-border); border-radius: var(--radius-m); }
+.copy { flex: 1 1 14rem; display: flex; flex-direction: column; gap: 2px; }
+.title { font-weight: 650; }
+.text { color: var(--c-text-muted); font-size: var(--fs-sm); }

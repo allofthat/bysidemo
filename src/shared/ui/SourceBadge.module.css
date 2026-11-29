@@ -1,0 +1,5 @@
+.source { font-size: var(--fs-xs); color: var(--c-text-muted); }
+.link { padding: 0; border: 0; background: none; color: var(--c-primary); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.details { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: 0; font-size: var(--fs-sm); }
+.details dt { color: var(--c-text-muted); }
+.details dd { margin: 0; overflow-wrap: anywhere; }

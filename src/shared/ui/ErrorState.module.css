@@ -1,0 +1,4 @@
+.error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-m); background: var(--c-danger-soft); color: var(--c-danger); }
+.copy { flex: 1 1 14rem; display: flex; flex-direction: column; gap: 2px; }
+.title { font-weight: 650; }
+.text { font-size: var(--fs-sm); }
