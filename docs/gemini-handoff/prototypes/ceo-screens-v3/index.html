@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BusiVerse v3.0 — Прототип с инъекцией BV_CORE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bv-shell">
+    <header class="bv-topbar">
+      <div class="bv-logo">
+        <div class="bv-logo-mark">B</div>
+        <div>
+          <div class="bv-logo-name">Busi<span>Verse</span></div>
+        </div>
+      </div>
+
+      <label class="bv-ctrl">Язык (М44):
+        <select id="sel-locale" onchange="BV_STATE.locale=this.value;render()">
+          <option value="ru">RU (₽)</option>
+          <option value="be">BE (BYN)</option>
+          <option value="kk">KK (KZT)</option>
+          <option value="uz">UZ (UZS)</option>
+          <option value="ky">KY (KGS)</option>
+          <option value="tg">TG (TJS)</option>
+          <option value="hy">HY (AMD)</option>
+          <option value="az">AZ (AZN)</option>
+        </select>
+      </label>
+
+      <label class="bv-ctrl">Роль (М39):
+        <select id="sel-role" onchange="BV_STATE.role=this.value;render()">
+          <option value="entrepreneur">Предприниматель</option>
+          <option value="investor">Инвестор</option>
+          <option value="franchisor">Франчайзер</option>
+          <option value="advertiser">Рекламодатель</option>
+          <option value="jobseeker">Соискатель</option>
+          <option value="partner">Партнёр / сооснователь</option>
+          <option value="contractor">Исполнитель биржи</option>
+          <option value="expert">Эксперт</option>
+          <option value="admin">Админ (М41)</option>
+        </select>
+      </label>
+
+      <label class="bv-ctrl">Статус (М01.3):
+        <select id="sel-status" onchange="BV_STATE.profileStatus=this.value;render()">
+          <option value="active">active (Проверен)</option>
+          <option value="pending_review">pending_review (На проверке)</option>
+          <option value="rejected">rejected (Отклонён)</option>
+        </select>
+      </label>
+
+      <label class="bv-ctrl">Возраст (М01.7):
+        <select id="sel-age" onchange="BV_STATE.ageMode=this.value;render()">
+          <option value="adult">18+ лет</option>
+          <option value="minor_no_consent">14–17 (без согласия)</option>
+          <option value="minor_consented">14–17 (с согласием)</option>
+        </select>
+      </label>
+
+      <label class="bv-ctrl">Состояние (М00.4):
+        <select id="sel-state" onchange="BV_STATE.viewState=this.value;render()">
+          <option value="normal">normal</option>
+          <option value="loading">loading</option>
+          <option value="empty">empty</option>
+          <option value="error">error</option>
+          <option value="locked">locked (Paywall)</option>
+          <option value="stale">stale (Устарело)</option>
+        </select>
+      </label>
+
+      <button class="bv-btn" onclick="BV_STATE.offline=!BV_STATE.offline;render()">Offline</button>
+      <button class="bv-btn" onclick="BV_STATE.theme=BV_STATE.theme==='dark'?'light':'dark';render()">Тема</button>
+    </header>
+
+    <aside class="bv-side" id="bv-side"></aside>
+    <main class="bv-main" id="bv-main"></main>
+    <aside class="bv-ai" id="bv-ai"></aside>
+  </div>
+
+  <nav class="bv-bottom-nav" id="bv-bottom"></nav>
+
+  <div class="bv-modal-backdrop" id="bv-modal" onclick="if(event.target===this)closeSourceModal()">
+    <div class="bv-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 id="bv-modal-title">Откуда эта цифра?</h3>
+        <button class="bv-btn" onclick="closeSourceModal()">✕</button>
+      </div>
+      <div id="bv-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

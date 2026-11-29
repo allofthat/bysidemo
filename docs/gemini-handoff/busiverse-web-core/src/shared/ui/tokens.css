@@ -1,0 +1,42 @@
+/* Семантические токены BusiVerse v3.0 (WCAG AA, светлая/тёмная темы, тач-зоны >= 44px) */
+:root {
+  --c-bg: #09090b;
+  --c-surface-1: #121215;
+  --c-surface-2: #17171b;
+  --c-surface-3: #1d1d22;
+  --c-border: #26262c;
+  --c-border-strong: #33333a;
+  --c-text: #f3f3f5;
+  --c-text-muted: #a1a1aa;
+  --c-accent: #ff2d3a;
+  --c-accent-hover: #e0161f;
+  --c-accent-soft: rgba(255, 45, 58, 0.14);
+  --c-success: #2fd07a;
+  --c-warning: #f5b83d;
+  --c-info: #5aa2ff;
+  --touch-min: 44px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme='light'] {
+  --c-bg: #f4f4f6;
+  --c-surface-1: #ffffff;
+  --c-surface-2: #f8f8fa;
+  --c-surface-3: #efeff3;
+  --c-border: #dcdce2;
+  --c-border-strong: #c6c6cf;
+  --c-text: #141417;
+  --c-text-muted: #52525b;
+  --c-accent: #d91622;
+  --c-accent-hover: #b8111b;
+  --c-accent-soft: rgba(217, 22, 34, 0.08);
+  --c-success: #15803d;
+  --c-warning: #b45309;
+  --c-info: #1d4ed8;
+}
+
+.bv-touch-target {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+}
