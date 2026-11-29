@@ -1,0 +1,2 @@
+.handle { position: absolute; top: 0; bottom: 0; left: -3px; width: 6px; cursor: col-resize; touch-action: none; }
+.handle:hover, .handle:focus-visible { background: var(--c-primary); opacity: 0.5; }

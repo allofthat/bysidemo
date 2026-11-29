@@ -1,0 +1,8 @@
+.reply { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.list { display: flex; flex-direction: column; gap: var(--space-1); }
+.bullets { list-style: disc; padding-left: var(--space-5); font-size: var(--fs-sm); }
+.caption { font-size: var(--fs-sm); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.table { border-collapse: collapse; font-size: var(--fs-sm); width: 100%; }
+.table th, .table td { text-align: left; padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--c-border); }

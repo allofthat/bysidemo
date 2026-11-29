@@ -1,0 +1,6 @@
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--c-text); }
+.mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, #ff5a63, #b50d16); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 17px; flex: none; }
+.text { display: flex; flex-direction: column; line-height: 1.15; }
+.name { font-family: var(--font-display); font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+.accent { color: var(--c-primary); }
+.tagline { font-size: 11px; color: var(--c-text-muted); }

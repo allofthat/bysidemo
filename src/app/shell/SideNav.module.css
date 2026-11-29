@@ -1,0 +1,9 @@
+.side { height: 100%; display: flex; flex-direction: column; min-height: 0; background: var(--c-surface); border-right: 1px solid var(--c-border); }
+.head { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-3) var(--space-3); }
+.nav { flex: 1; overflow-y: auto; padding: 0 var(--space-2) var(--space-3); }
+.groupTitle { padding: var(--space-4) var(--space-3) var(--space-2); font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-text-muted); }
+.list { display: flex; flex-direction: column; gap: 2px; }
+.link { display: flex; align-items: center; gap: var(--space-3); min-height: 38px; padding: 0 var(--space-3); border-radius: 9px; color: var(--c-text-muted); text-decoration: none; font-weight: 500; font-size: var(--fs-sm); }
+.link:hover { background: var(--c-surface-2); color: var(--c-text); }
+.link[aria-current='page'] { background: var(--c-primary-soft); color: var(--c-text); font-weight: 650; box-shadow: inset 2px 0 0 var(--c-fill); }
+.link[aria-current='page'] svg { color: var(--c-primary); }
